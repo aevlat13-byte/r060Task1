@@ -2142,6 +2142,15 @@ const GAPS={
  "p5-4":[{g:1,n:"why"},{g:2,n:"all"},{g:3,n:"why"},{g:4,n:"all"},{g:5,n:"why"},{g:6,n:"all"}],
  "p5-5":[{g:1,n:"all"},{g:2,n:"why"},{g:3,n:"all"},{g:4,n:"why"},{g:5,n:"all"},{g:6,n:"why"}]
 };
+/* Real example sections removed (Dec 2026): pupils go straight from Quick check to Your turn.
+   Drop every "real" step and keep the Farsi overrides and gap specs lined up with the new step numbers. */
+(()=>{ const FA={p1:FA_P1_STEPS,p2:FA_P2_STEPS,p3:FA_P3_STEPS,p4:FA_P4_STEPS,p5:FA_P5_STEPS};
+  const g2={...GAPS}; for(const k in GAPS) delete GAPS[k];
+  PARTS.forEach(p=>{ const keep=p.steps.map((s,i)=>s.kind==="real"?-1:i).filter(i=>i>=0);
+    const fa=FA[p.id]; const faNew=keep.map(i=>fa[i]); fa.length=0; faNew.forEach(x=>fa.push(x));
+    keep.forEach((old,nw)=>{ const sp=g2[`${p.id}-${old}`]; if(sp) GAPS[`${p.id}-${nw}`]=sp; });
+    p.steps=keep.map(i=>p.steps[i]); });
+})();
 function applyGaps(svg, specs){
   const NS="http://www.w3.org/2000/svg";
   const inside=(t,e)=>{ const a=t.getBBox(), b=e.getBBox(), cx=a.x+a.width/2, cy=a.y+a.height/2; return cx>=b.x-1&&cx<=b.x+b.width+1&&cy>=b.y-1&&cy<=b.y+b.height+1; };
