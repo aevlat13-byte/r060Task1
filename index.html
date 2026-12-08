@@ -150,6 +150,9 @@ svg .hl{stroke:var(--amber)!important;stroke-width:4!important}
 .sheets table{border-collapse:collapse;width:100%;font-size:15px}
 .sheets td{padding:4px 6px;border-top:1px solid #C9D7EA;vertical-align:top}
 .sheets td.n{font-weight:bold;white-space:nowrap;direction:ltr;text-align:left}
+.funcs .fg{font-weight:bold;color:#7B1E1E;margin:10px 0 2px}
+.funcs td.n{font-family:'Courier New',monospace;width:120px}
+.funcs .eg{font-size:13px;color:#555;margin-top:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
 .gaps li{margin-bottom:6px}
@@ -1865,6 +1868,9 @@ const FA_GD_CAPS = [
  "در <b>Google Doc دفترچه</b>: زیر عنوان درست کلیک کنید ← <b>Insert ← Drawing ← From Drive</b> ← نقاشی خود را انتخاب کنید ← <b>Insert</b>."
 ];
 var UI_FA = {
+ "🧮 Functions you might use in Task 2":"🧮 تابع‌هایی که شاید در Task 2 استفاده کنید",
+ "Name the function in the <b>Method or function</b> column. You don't need the full formula yet.":"نام تابع را در ستون <b>Method or function</b> بنویسید. هنوز به فرمول کامل نیاز ندارید.",
+ "Adding up":"جمع کردن","Counting":"شمردن","Comparing":"مقایسه","Decisions":"تصمیم‌ها","Looking things up and making lists":"جست‌وجو و ساختن فهرست","e.g.":"مثلاً",
  "📄 Zac's data":"📄 داده‌های زک",
  "📄 Zac's data files":"📄 فایل‌های دادهٔ زک",
  "This is the real data, as it looks when you open the file in Google Sheets. In Zac's spreadsheet it goes on the sheet named below.":"این دادهٔ واقعی است، همان‌طور که وقتی فایل را در Google Sheets باز می‌کنید دیده می‌شود. در صفحه‌گستردهٔ زک، در برگه‌ای که نامش پایین آمده قرار می‌گیرد.",
@@ -2175,6 +2181,10 @@ const SHEETS=[
  ["Charts","The charts, e.g. dogs in each class.","نمودارها، مثلاً تعداد سگ‌های هر کلاس."],
  ["Lists","The lists, e.g. dogs in a class, dogs that missed classes.","فهرست‌ها، مثلاً سگ‌های یک کلاس، سگ‌های غایب."],
  ["What If","No 25% discount, or £0.50 more per class.","بدون تخفیف ۲۵٪، یا ۰٫۵۰ پوند بیشتر برای هر کلاس."]];
+const FUNCS=[["Adding up", [["SUM", "Adds up numbers.", "Total income over four weeks", "جمع کردن عددها."], ["SUMIF", "Adds up the numbers that match one condition.", "Income from the Puppy class", "جمع عددهایی که با یک شرط جور هستند."], ["SUMIFS", "Adds up the numbers that match two or more conditions.", "Income from Puppy dogs on Charge R", "جمع عددهایی که با دو یا چند شرط جور هستند."]]], ["Counting", [["COUNT", "Counts cells that hold a number.", "How many Owner IDs there are", "شمردن خانه‌هایی که عدد دارند."], ["COUNTA", "Counts cells that are not blank.", "How many weeks a dog came", "شمردن خانه‌هایی که خالی نیستند."], ["COUNTBLANK", "Counts cells that are blank.", "How many dogs missed Week 1", "شمردن خانه‌های خالی."], ["COUNTIF", "Counts the cells that match one condition.", "Dogs in Puppy in Week 1", "شمردن خانه‌هایی که با یک شرط جور هستند."], ["COUNTIFS", "Counts the rows that match two or more conditions.", "Dogs that missed both Week 1 and Week 2", "شمردن ردیف‌هایی که با دو یا چند شرط جور هستند."]]], ["Comparing", [["AVERAGE", "Finds the mean (add up, then divide by how many).", "Average income per dog", "میانگین را پیدا می‌کند."], ["MAX", "Finds the biggest number.", "The class with the most income", "بزرگ‌ترین عدد را پیدا می‌کند."], ["MIN", "Finds the smallest number.", "The week with the fewest dogs", "کوچک‌ترین عدد را پیدا می‌کند."], ["ROUND", "Rounds a number to a set number of decimal places.", "£7.875 → £7.88", "عدد را تا تعداد مشخصی رقم اعشار گرد می‌کند."]]], ["Decisions", [["IF", "Checks a Yes/No question and gives one answer for Yes, another for No. (A flowchart diamond.)", "Charge = R? Yes → × 0.75", "یک سؤال بله/خیر را بررسی می‌کند و برای هر کدام جواب جدا می‌دهد."], ["AND", "Yes only if every condition is true. Used inside IF.", "Week 1 blank AND Week 2 blank → missed", "فقط وقتی بله است که همهٔ شرط‌ها درست باشند."], ["OR", "Yes if any one condition is true. Used inside IF.", "Any week blank → not eligible", "اگر حتی یکی از شرط‌ها درست باشد، بله است."]]], ["Looking things up and making lists", [["VLOOKUP", "Finds a value in the first column of a table and brings back a value from the same row.", "Price of class code B from Fees; owner's phone from Owners", "مقداری را در ستون اول جدول پیدا می‌کند و مقداری از همان ردیف برمی‌گرداند."], ["FILTER", "Shows only the rows that match a condition.", "Dogs in the Bronze class", "فقط ردیف‌هایی را نشان می‌دهد که با شرط جور هستند."], ["SORT", "Puts rows in order (A–Z, or smallest to biggest).", "Owner list sorted by last name", "ردیف‌ها را مرتب می‌کند."]]]];
+function funcsCard(){ const fa=LANG==="fa";
+  return `<div class="sheets funcs"><h3>${U("🧮 Functions you might use in Task 2")}</h3><p class="muted" style="margin:0 0 6px">${U("Name the function in the <b>Method or function</b> column. You don't need the full formula yet.")}</p>`+
+  FUNCS.map(([g,rows])=>`<div class="fg">${U(g)}</div><table>${rows.map(r=>`<tr><td class="n">${r[0]}</td><td>${fa?r[3]:r[1]}<div class="eg">${U("e.g.")} ${r[2]}</div></td></tr>`).join("")}</table>`).join("")+`</div>`; }
 function sheetsCard(){ const fa=LANG==="fa";
   return `<div class="sheets"><h3>${U("📑 The sheets in Zac's spreadsheet")}</h3><table>${SHEETS.map(r=>`<tr><td class="n">${r[0]}</td><td>${fa?r[2]:r[1]}</td></tr>`).join("")}</table></div>`; }
 
@@ -2184,7 +2194,7 @@ function renderPartial(body, st, p, i){
        <span>${GAP_KEY2}</span><span>${U("An empty shape or box: write the words in it.")}</span>
        <span>${GAP_KEY3}</span><span>${U("Write the missing words on the line.")}</span>
        <span style="text-align:center;font-weight:bold">→ Yes/No</span><span>${U("Some arrows and Yes/No labels are missing: add them.")}</span></div>`;
-  body.innerHTML=`<div class="pwrap"><div><div class="stage zoomable" id="pstage">${ZH}${st.svgFn()}</div>${p1?sheetsCard():""}</div>
+  body.innerHTML=`<div class="pwrap"><div><div class="stage zoomable" id="pstage">${ZH}${st.svgFn()}</div>${p1?sheetsCard():""}${(p.id==="p3"&&st.page===7)?funcsCard():""}</div>
    <div><div class="turnbox"><div class="big">${U("✏️ This plan is only partly done.")}</div>
      <ol style="margin:8px 0 0;padding-inline-start:22px">
        <li>${U("Open your booklet at <b>page {p}</b>.").replace("{p}",st.page)}</li>
