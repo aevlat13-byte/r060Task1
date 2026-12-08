@@ -2212,7 +2212,7 @@ function renderPartial(body, st, p, i){
        <li>${U("Fill in <b>every gap</b> yourself. Use Zac's brief (above) and the Watch example to help you.")}</li>
        <li>${U("Your teacher will check it.")}</li>
      </ol></div>
-     ${key}
+     ${(p.id==="p3"&&st.page===7)?sheetsCard():key}
      <div class="test">${st.test}</div>
      ${p.id==="p2"?`<div class="databtns"><button class="btn ghost" onclick="openData('fees')">${U("📄 Open Fees.csv")}</button><button class="btn ghost" onclick="openData('dogs')">${U("📄 Open Monday Dogs.csv")}</button></div>`:""}
      <div class="reveal-row"><button class="btn" id="bfinal"></button><button class="btn ghost" id="bdigital">${U("💻 Do it digitally instead →")}</button></div></div></div>`;
