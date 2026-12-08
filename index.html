@@ -2205,7 +2205,7 @@ function renderPartial(body, st, p, i){
      </ol></div>
      ${key}
      <div class="test">${st.test}</div>
-     ${p.id==="p2"?`<div class="databtns"><button class="btn ghost" onclick="openData('fees')">${U("📄 Open Fees.csv")}</button><button class="btn ghost" onclick="openData('dogs')">${U("📄 Open Monday Dogs.csv")}</button></div>`:""}
+     ${(p.id==="p2"||p.id==="p3")?`<div class="databtns"><button class="btn ghost" onclick="openData('fees')">${U("📄 Open Fees.csv")}</button><button class="btn ghost" onclick="openData('dogs')">${U("📄 Open Monday Dogs.csv")}</button></div>`:""}
      <div class="reveal-row"><button class="btn" id="bfinal"></button><button class="btn ghost" id="bdigital">${U("💻 Do it digitally instead →")}</button></div></div></div>`;
   const svg=body.querySelector("#pstage svg"); applyGaps(svg, GAPS[`${p.id}-${i}`]||[]);
   makeFinal($("#bfinal"),p,i);
