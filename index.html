@@ -1993,6 +1993,7 @@ function hideFooterNext(){ if(TEACH) return; const f=$("#footnext"); if(f) f.hid
 /* about 2.5 words a second (a steady pace for younger readers); at least 3 s, at most 20 s.
    Teacher mode and the test hook (window.NOGATE) skip it. */
 function readGate(btn, txt){
+  return;   /* reading-time lock switched off (Dec 2026) */
   if(!btn || TEACH || window.NOGATE) return;
   const words=String(txt||"").replace(/<[^>]*>/g," ").trim().split(/\s+/).filter(Boolean).length;
   let left=Math.round(Math.min(20, Math.max(3, words/2.5)));
